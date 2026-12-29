@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the archived software version you used. See the README for mathematical prior work."
+type: software
+title: "Pretty good state transfer on odd paths in Lean 4"
+authors:
+  - family-names: "tengyunzhihuo"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/tengyunzhihuo/lean-odd-path-pgst"
+abstract: >-
+  A Lean 4 formalization of endpoint pretty good state transfer for all odd
+  paths on at least three vertices with equal real transcendental end weights
+  and unit interior weights. A non-Archimedean valuation isolates each target
+  eigenvalue pair. The proof covers Question 1 of arXiv:2609.16549v1, a
+  special case of Zixuan He's earlier result (WRS-P001382-v1). OpenAI Codex
+  developed the argument, code, and documentation under human direction.
+keywords:
+  - Lean 4
+  - formal verification
+  - quantum state transfer
+  - spectral graph theory
+  - non-Archimedean valuations

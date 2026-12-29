@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Keep the exact source bytes recorded in Verification.txt.
+*.lean -text
+*.sh text eol=lf

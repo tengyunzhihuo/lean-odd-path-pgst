@@ -1,0 +1,20 @@
+Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)
+mathlib4 commit 79e94a093aff4a60fb1b1f92d9681e407124c2ca
+OddChain.lean SHA256 A5B838BFBEE349C56A52A62E69EAB4F8A604488905C58AA27BE610A75486570D
+lake env lean -t0 -DwarningAsError=true -j4 <absolute path to OddChain.lean>
+exit 0
+seconds 23.6365324
+def OddPath.path : (m : ℕ) → ℝ → Matrix (OddPath.Sites m) (OddPath.Sites m) ℂ :=
+fun m a => Matrix.of fun i j => if ↑i + 1 = ↑j ∨ ↑j + 1 = ↑i then OddPath.weight a i * OddPath.weight a j else 0
+def OddPath.weight : {m : ℕ} → ℝ → OddPath.Sites m → ℂ :=
+fun {m} a i => if ↑i = 0 ∨ ↑i = 2 * m then ↑a else 1
+OddPath.odd_path_pgst (m : ℕ) (hm : 0 < m) (a : ℝ) (ha : Transcendental ℚ a) (ε : ℝ) (hε : 0 < ε) :
+  ∃ t, 0 < t ∧ 1 - ε < ‖NormedSpace.exp ℂ ((-↑t * Complex.I) • OddPath.path m a) (Fin.last (2 * m)) 0‖
+'OddPath.odd_path_pgst' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddPath.odd_order_pgst (n : ℕ) (hn : Odd n) (h3 : 3 ≤ n) (a : ℝ) (ha : Transcendental ℚ a) (ε : ℝ) (hε : 0 < ε) :
+  have A :=
+    Matrix.of fun i j =>
+      if ↑i + 1 = ↑j then if ↑i = 0 ∨ ↑j = n - 1 then ↑a else 1
+      else if ↑j + 1 = ↑i then if ↑j = 0 ∨ ↑i = n - 1 then ↑a else 1 else 0;
+  ∃ t, 0 < t ∧ 1 - ε < ‖NormedSpace.exp ℂ ((-↑t * Complex.I) • A) ⟨n - 1, ⋯⟩ ⟨0, ⋯⟩‖
+'OddPath.odd_order_pgst' depends on axioms: [propext, Classical.choice, Quot.sound]

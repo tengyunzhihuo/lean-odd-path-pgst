@@ -1,0 +1,11 @@
+name = "OddChainPGST"
+version = "1.0.0"
+defaultTargets = ["OddChain"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "79e94a093aff4a60fb1b1f92d9681e407124c2ca"
+
+[[lean_lib]]
+name = "OddChain"
